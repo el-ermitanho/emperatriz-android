@@ -57,7 +57,7 @@ También está publicada como página de Claude (para abrirla sin el archivo); a
 
 ## Instalar
 
-**Sin el PC**: cada cambio en `main` se compila en GitHub Actions y el APK queda en [releases/ultima](https://github.com/el-ermitanho/emperatriz-android/releases/tag/ultima) → descarga `la-emperatriz.apk` en el celular e instálalo.
+**Sin el PC**: descarga el [APK OTA público](https://github.com/el-ermitanho/el-ermitanho.github.io/releases/download/la-emperatriz-ultima/la-emperatriz.apk).
 
 **Con el PC**:
 
@@ -65,7 +65,7 @@ También está publicada como página de Claude (para abrirla sin el archivo); a
 2. Conecta el celular con depuración USB y pulsa **Run**.
 3. En la app: **⋮ → Ajustes → Clave de Gemini** (gratis en [aistudio.google.com/apikey](https://aistudio.google.com/apikey); se guarda **cifrada** con el Android Keystore). Pon tu **ciudad** para que los precios sean de ahí.
 
-La llave de firma de prueba es la compartida de los Arcanos (`firma/`), así el APK del PC y uno compilado en GitHub se pueden instalar uno encima del otro.
+Detalles de firma y publicación OTA: [docs/ota.md](docs/ota.md).
 
 ## Privacidad
 
