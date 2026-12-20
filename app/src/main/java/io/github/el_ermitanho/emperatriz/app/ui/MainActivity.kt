@@ -24,6 +24,11 @@ import io.github.el_ermitanho.emperatriz.app.conduccion.AvisoConduccion
 import io.github.el_ermitanho.emperatriz.app.nucleo.Exportar
 import io.github.el_ermitanho.emperatriz.app.registro.Registro
 import java.io.File
+import io.github.el_ermitanho.arcanos.ui.ArcanosTema
+import io.github.el_ermitanho.arcanos.ui.arcanosFamiliasGoogle
+import io.github.el_ermitanho.emperatriz.app.R
+
+private val familias by lazy { arcanosFamiliasGoogle(R.array.arcanos_fuentes_certs) }
 
 class MainActivity : ComponentActivity() {
     private val vm: EmperatrizViewModel by viewModels()
@@ -47,7 +52,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) recibir(intent)
         setContent {
-            TemaEmperatriz {
+            ArcanosTema(familias = familias) {
                 val e by vm.estado.collectAsStateWithLifecycle()
                 App(
                     e, vm,

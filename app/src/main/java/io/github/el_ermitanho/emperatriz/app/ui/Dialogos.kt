@@ -105,7 +105,7 @@ fun DialogoProducto(p: Producto, e: Estado, vm: EmperatrizViewModel, a: Acciones
                     OutlinedButton(onClick = { vm.guardar(editado()); vm.buscarPrecios(p.id) }, enabled = e.ocupado == null) { Text("Buscar precios") }
                     OutlinedButton(onClick = { vm.guardar(editado()); vm.casero(p.id) }, enabled = e.ocupado == null) { Text("¿Cómo hacerlo en casa?") }
                 }
-                e.ocupado?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                e.ocupado?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
 
                 if (p.precios.isNotEmpty()) {
                     Titulo("Precios encontrados")
@@ -175,7 +175,7 @@ fun DialogoPrecios(p: Producto?, b: Gemini.Busqueda, vm: EmperatrizViewModel, a:
         title = { Text(b.producto) },
         text = {
             Column(desplazable(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                b.descripcion?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                b.descripcion?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                 b.resumen?.let { Text(it, fontWeight = FontWeight.Medium) }
                 if (b.precios.isEmpty()) Text("Gemini no encontró precios publicados para este producto. Prueba con un nombre más concreto (marca, tamaño) o con el enlace de la tienda.")
                 b.precios.forEach { FilaPrecio(it, a) }
@@ -227,7 +227,7 @@ fun DialogoReceta(r: Gemini.Receta, vm: EmperatrizViewModel, a: Acciones) {
                 }
                 if (r.advertencias.isNotEmpty()) {
                     Titulo("Cuidado")
-                    r.advertencias.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+                    r.advertencias.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
                 }
                 if (r.fuentes.isNotEmpty()) {
                     Titulo("Fuentes")
@@ -299,7 +299,6 @@ fun DialogoImportar(vm: EmperatrizViewModel, a: Acciones, cerrar: () -> Unit) {
                 Text(
                     "Pega lo que te dio Claude (el JSON, aunque venga con texto alrededor), un respaldo del PC o una lista " +
                         "(una cosa por línea o separadas por comas).",
-                    style = MaterialTheme.typography.bodySmall,
                 )
                 OutlinedTextField(texto, { texto = it }, modifier = Modifier.fillMaxWidth(), minLines = 4, maxLines = 10, label = { Text("Texto o JSON") })
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -324,19 +323,19 @@ fun DialogoExportar(e: Estado, vm: EmperatrizViewModel, a: Acciones, cerrar: () 
         text = {
             Column(desplazable(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Titulo("Para Claude")
-                Text("Resumen + JSON: Claude lo analiza, lo cruza con tus otros proyectos y te devuelve un JSON que importas aquí.", style = MaterialTheme.typography.bodySmall)
+                Text("Resumen + JSON: Claude lo analiza, lo cruza con tus otros proyectos y te devuelve un JSON que importas aquí.")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { a.compartirTexto("Lista para Claude", Exportar.paraClaude(d, hoy)); cerrar() }) { Text("Enviar") }
                     OutlinedButton(onClick = { a.copiar(Exportar.paraClaude(d, hoy)); cerrar() }) { Text("Copiar") }
                 }
                 Titulo("Lista para compartir")
-                Text("Texto con casillas por sección (WhatsApp, notas)" + if (filtro.isNotEmpty()) ", solo lo filtrado: $filtro." else ".", style = MaterialTheme.typography.bodySmall)
+                Text("Texto con casillas por sección (WhatsApp, notas)" + if (filtro.isNotEmpty()) ", solo lo filtrado: $filtro." else ".")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { a.compartirTexto("Lista de compras", Exportar.texto(d, e.seccion, e.proyecto)); cerrar() }) { Text("Enviar") }
                     OutlinedButton(onClick = { a.copiar(Exportar.texto(d, e.seccion, e.proyecto)); cerrar() }) { Text("Copiar") }
                 }
                 Titulo("Archivos")
-                Text("El respaldo JSON abre en la página del PC y en otro celular con La Emperatriz.", style = MaterialTheme.typography.bodySmall)
+                Text("El respaldo JSON abre en la página del PC y en otro celular con La Emperatriz.")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { a.compartirArchivo(archivo("respaldo", hoy, "json"), "application/json", d.aJson()); cerrar() }) { Text("Respaldo JSON") }
                     OutlinedButton(onClick = { a.compartirArchivo(archivo("lista", hoy, "csv"), "text/csv", Exportar.csv(d)); cerrar() }) { Text("Hoja (CSV)") }
@@ -363,7 +362,6 @@ fun DialogoProyectos(e: Estado, vm: EmperatrizViewModel, cerrar: () -> Unit) {
             Column(desplazable(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     "Agrupa compras de un arreglo o plan (pintar la sala, el baño, una fiesta). Toca uno para ver solo sus compras y lo que lleva gastado.",
-                    style = MaterialTheme.typography.bodySmall,
                 )
                 val activos = d.nombresProyectos
                 activos.forEach { n ->
@@ -374,7 +372,7 @@ fun DialogoProyectos(e: Estado, vm: EmperatrizViewModel, cerrar: () -> Unit) {
                             TextButton(onClick = { vm.filtrarProyecto(n); cerrar() }) { Text(n, fontWeight = FontWeight.Bold) }
                             Text(
                                 "${ps.count { !it.comprado }} pendientes · ${ps.count { it.comprado }} comprados · pagado ${Numeros.dinero(c.pagado, e.lugar.moneda)}",
-                                Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodySmall,
+                                Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodyMedium,
                             )
                         }
                         TextButton(onClick = { vm.archivarProyecto(n, true) }) { Text("Archivar") }
@@ -421,7 +419,7 @@ private fun AjustesConduccion(c: EstadoConduccion, vm: EmperatrizViewModel, a: A
     Text(
         "Cuando se desactive el modo Conducción (Ajustes → Modos), te llega la notificación «¿Qué debes comprar?» con lo " +
             "pendiente; al tocarla se abre la lista. No avisa si no hay nada pendiente, ni más de una vez cada 30 minutos.",
-        style = MaterialTheme.typography.bodySmall,
+        style = MaterialTheme.typography.bodyMedium,
     )
     if (!c.activado) return
     EstadoPermiso(
@@ -433,7 +431,7 @@ private fun AjustesConduccion(c: EstadoConduccion, vm: EmperatrizViewModel, a: A
     Text(
         if (c.modoMarcado) "Modo Conducción reconocido: los demás modos (Hora de dormir…) no avisan."
         else "Ahora avisa al terminar cualquier modo (de 2 minutos a 6 horas). Si usas otros modos, activa el modo Conducción y toca «Este es mi modo Conducción».",
-        style = MaterialTheme.typography.bodySmall,
+        style = MaterialTheme.typography.bodyMedium,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(onClick = vm::marcarModoConduccion, enabled = c.modoActivo && c.accesoNoMolestar) { Text("Este es mi modo Conducción") }
@@ -469,7 +467,7 @@ fun DialogoAjustes(e: Estado, vm: EmperatrizViewModel, a: Acciones, cerrar: () -
                 Titulo("Clave de Gemini")
                 Text(
                     if (e.hayClave) "Guardada (cifrada con el Android Keystore)." else "Sin clave: crea una gratis en aistudio.google.com/apikey.",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
                 OutlinedTextField(clave, { clave = it }, label = { Text(if (e.hayClave) "Cambiar clave" else "Pegar clave") }, singleLine = true,
                     visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
