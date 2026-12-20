@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.github.el_ermitanho.arcanos.ui.Arcanos
 import io.github.el_ermitanho.emperatriz.app.nucleo.Lista
 import io.github.el_ermitanho.emperatriz.app.nucleo.Numeros
 import io.github.el_ermitanho.emperatriz.app.nucleo.Pedido
@@ -72,7 +73,7 @@ fun App(e: Estado, vm: EmperatrizViewModel, a: Acciones) {
             TopAppBar(
                 title = { Text("III · La Emperatriz") },
                 actions = {
-                    TextButton(onClick = { ventana = Ventana.PROYECTOS }) { Text("Proyectos", color = Durazno) }
+                    TextButton(onClick = { ventana = Ventana.PROYECTOS }) { Text("Proyectos", color = Arcanos.colores.durazno) }
                     Menu(
                         "⋮",
                         listOf(
@@ -80,10 +81,10 @@ fun App(e: Estado, vm: EmperatrizViewModel, a: Acciones) {
                             "Exportar / enviar" to { ventana = Ventana.EXPORTAR },
                             "Ajustes" to { ventana = Ventana.AJUSTES },
                         ),
-                        color = Durazno,
+                        color = Arcanos.colores.durazno,
                     )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AzulNoche, titleContentColor = Durazno),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Arcanos.colores.noche, titleContentColor = Arcanos.colores.durazno),
             )
         },
         snackbarHost = { SnackbarHost(snack) },
@@ -100,7 +101,7 @@ fun App(e: Estado, vm: EmperatrizViewModel, a: Acciones) {
             e.ocupado?.let { t ->
                 item {
                     Column(Modifier.padding(horizontal = 16.dp)) {
-                        Text(t, style = MaterialTheme.typography.bodySmall)
+                        Text(t, style = MaterialTheme.typography.bodyMedium)
                         LinearProgressIndicator(Modifier.fillMaxWidth())
                     }
                 }
@@ -192,7 +193,7 @@ private fun Entrada(e: Estado, vm: EmperatrizViewModel, a: Acciones) {
                 }) { Text("Pegar") }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Proyecto de lo nuevo:", style = MaterialTheme.typography.bodySmall)
+                Text("Proyecto de lo nuevo:", style = MaterialTheme.typography.bodyMedium)
                 Menu(
                     e.proyectoNuevo.ifBlank { "ninguno" } + " ▾",
                     listOf("Ninguno" to { vm.proyectoNuevo("") }) + e.datos.nombresProyectos.map { n -> n to { vm.proyectoNuevo(n) } },
@@ -238,15 +239,15 @@ private fun ResumenProyecto(e: Estado) {
     val p = e.proyecto ?: return
     val c = Lista.costo(e.datos, p)
     val info = e.datos.proyectos.firstOrNull { it.nombre == p }
-    Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp), colors = CardDefaults.cardColors(containerColor = AzulNoche)) {
+    Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp), colors = CardDefaults.cardColors(containerColor = Arcanos.colores.noche)) {
         Column(Modifier.padding(12.dp)) {
-            Text(p, color = Durazno, fontWeight = FontWeight.Bold)
-            if (!info?.origen.isNullOrBlank()) Text("De: ${info!!.origen}", color = Color.White, style = MaterialTheme.typography.bodySmall)
-            if (!info?.notas.isNullOrBlank()) Text(info!!.notas, color = Color.White, style = MaterialTheme.typography.bodySmall)
+            Text(p, color = Arcanos.colores.durazno, fontWeight = FontWeight.Bold)
+            if (!info?.origen.isNullOrBlank()) Text("De: ${info!!.origen}", color = Color.White, style = MaterialTheme.typography.bodyMedium)
+            if (!info?.notas.isNullOrBlank()) Text(info!!.notas, color = Color.White, style = MaterialTheme.typography.bodyMedium)
             Text(
                 "Pagado ${Numeros.dinero(c.pagado, e.lugar.moneda)} · falta aprox. ${Numeros.dinero(c.estimadoPendiente, e.lugar.moneda)}" +
                     if (c.sinPrecio > 0) " (+${c.sinPrecio} sin precio)" else "",
-                color = Color.White, style = MaterialTheme.typography.bodySmall,
+                color = Color.White, style = MaterialTheme.typography.bodyMedium,
             )
         }
     }
@@ -271,7 +272,7 @@ private fun FilaPendiente(p: Producto, conProyecto: Boolean, vm: EmperatrizViewM
         Column(Modifier.weight(1f)) {
             Text(p.nombre, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val det = detalle(p, conProyecto)
-            if (det.isNotEmpty()) Text(det, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (det.isNotEmpty()) Text(det, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         TextButton(onClick = { vm.ajustar(p.id, -1) }) { Text("−") }
         Text(Numeros.texto(p.cantidad), fontWeight = FontWeight.Bold)

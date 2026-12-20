@@ -9,4 +9,10 @@ updates:
     # Un solo PR mensual con todas las acciones (evita decenas de PR sueltos).
     groups:
       acciones:
-        patterns: ["*"]
+        patterns: ["*"] 
+  - package-ecosystem: gitsub-submodules
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "Tema"

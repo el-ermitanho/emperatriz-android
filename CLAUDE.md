@@ -1,0 +1,1 @@
+cp tema/arcanos-ui/plantilla-app/CLAUDE.md CLAUDE.md

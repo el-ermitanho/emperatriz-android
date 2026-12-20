@@ -52,7 +52,7 @@ object AvisoConduccion {
         a.lineas.forEach { estilo.addLine(it) }
         val n = NotificationCompat.Builder(ctx, CANAL)
             .setSmallIcon(R.drawable.ic_aviso)
-            .setColor(0xFF1F2A5C.toInt())
+            .setColor(ctx.getColor(R.color.arcanos_noche))
             .setContentTitle(a.titulo)
             .setContentText(a.texto)
             .setStyle(if (a.lineas.isEmpty()) NotificationCompat.BigTextStyle().bigText(a.texto) else estilo)
