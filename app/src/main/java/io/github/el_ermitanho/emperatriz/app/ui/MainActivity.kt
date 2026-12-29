@@ -110,7 +110,7 @@ class MainActivity : ComponentActivity() {
             null
         }
         if (texto.isNullOrBlank()) Toast.makeText(this, "No pude leer el archivo.", Toast.LENGTH_LONG).show()
-        else vm.agregarTexto(texto.removePrefix("﻿"))
+        else vm.agregarTexto(texto.removePrefix("\uFEFF"))
     }
 
     private fun dictar() {

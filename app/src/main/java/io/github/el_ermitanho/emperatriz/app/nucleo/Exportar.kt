@@ -69,7 +69,7 @@ object Exportar {
                 p.enlace.orEmpty(), p.notas,
             )
         }
-        return "﻿" + filas.joinToString("\r\n") { f -> f.joinToString(",") { celda(it) } }
+        return "\uFEFF" + filas.joinToString("\r\n") { f -> f.joinToString(",") { celda(it) } }
     }
 
     private fun celda(v: String): String {
