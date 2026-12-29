@@ -32,9 +32,9 @@ class ListaTest {
     }
 
     @Test fun losPreciosNuevosReemplazanLosDeLaMismaTienda() {
-        val viejos = (1..12).map { Precio(tienda = "Tienda $it", precio = 100.0) }
+        val viejos = (1..12).map { Precio(tienda = "Tienda $it", precio = 100.0, consultado = hoy) }
         val d = Lista.guardarPrecios(datos(p("Pan")), "Pan", viejos, hoy)
-        val r = Lista.guardarPrecios(d, "Pan", listOf(Precio(tienda = "TIENDA 1", precio = 50.0)), hoy).productos[0].precios
+        val r = Lista.guardarPrecios(d, "Pan", listOf(Precio(tienda = "TIENDA 1", precio = 50.0, consultado = hoy)), hoy).productos[0].precios
         assertEquals(12, r.size)
         assertEquals(50.0, r.single { Texto.simple(it.tienda) == "tienda 1" }.precio!!, 0.0)
     }
